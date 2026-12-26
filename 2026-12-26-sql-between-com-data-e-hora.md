@@ -2,18 +2,19 @@
 
 O relatório de novembro perdeu os chamados do dia 30.
 
-O filtro parecia certo:
-BETWEEN '2026-11-01' AND '2026-11-30'
+O filtro parecia certo:  
+`BETWEEN '2026-11-01' AND '2026-11-30'`
 
 O problema: a coluna guarda data e hora. Sem hora no filtro, o limite final vira 30/11 à meia-noite. Um chamado aberto às 8h40 do dia 30 já fica de fora.
 
-A correção é ir até antes do dia 1º do mês seguinte:
-abertura >= '2026-11-01'
-AND abertura < '2026-12-01'
+A correção é ir até antes do dia 1º do mês seguinte:  
+`abertura >= '2026-11-01'`
+`AND abertura < '2026-12-01'`
 
 Exemplo fictício: 4 chamados em novembro, 2 deles no dia 30.
-BETWEEN: 2 chamados
->= e <: 4 chamados
+
+- `BETWEEN`: 2 chamados
+- `>=` e `<`: 4 chamados
 
 A consulta não dá erro, só entrega um número menor. Por isso vale conferir se o último dia do período aparece no resultado.
 
